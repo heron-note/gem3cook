@@ -9,14 +9,17 @@
   body { margin: 0; font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", sans-serif; background: #0f172a; color: #f8fafc; }
   header { padding: 20px 16px 8px; max-width: 960px; margin: 0 auto; }
   h1 { font-size: 22px; margin: 0 0 6px; line-height: 1.4; }
-  .sub { color: #94a3b8; font-size: 13px; margin-bottom: 14px; }
+  .sub { color: #94a3b8; font-size: 13px; margin-bottom: 14px; line-height: 1.6; }
   .search { width: 100%; padding: 12px 14px; font-size: 16px; border-radius: 10px; border: 1px solid #475569; background: #1e293b; color: #f8fafc; }
   .search::placeholder { color: #64748b; }
   .cats { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px 4px; max-width: 960px; margin: 0 auto; }
   .cats button { padding: 8px 14px; border-radius: 999px; border: 1px solid #475569; background: #1e293b; color: #e2e8f0; font-size: 13px; cursor: pointer; }
   .cats button.active { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 700; }
   .count { max-width: 960px; margin: 0 auto; padding: 10px 16px 0; color: #94a3b8; font-size: 13px; }
+  .singlebar { max-width: 960px; margin: 10px auto 0; padding: 0 16px; }
+  .singlebar a { color: #38bdf8; font-size: 13px; }
   main { max-width: 960px; margin: 0 auto; padding: 12px 16px 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  main.single { grid-template-columns: 1fr; }
   .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
   .card .cat { font-size: 11px; color: #38bdf8; font-weight: 700; }
   .card h2 { font-size: 16px; margin: 0; line-height: 1.45; }
@@ -24,29 +27,102 @@
   .card .purpose { font-size: 13px; line-height: 1.6; color: #e2e8f0; margin: 0; flex: 1; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; }
   .tag { font-size: 11px; background: #0f172a; border: 1px solid #475569; color: #cbd5e1; border-radius: 999px; padding: 3px 9px; cursor: pointer; }
-  .card a.open { display: inline-block; text-align: center; padding: 10px; border-radius: 10px; background: #0284c7; color: #fff; text-decoration: none; font-size: 14px; font-weight: 700; }
+  .btnrow { display: flex; gap: 8px; flex-wrap: wrap; }
+  .card a.open { flex: 1; display: inline-block; text-align: center; padding: 10px; border-radius: 10px; background: #0284c7; color: #fff; text-decoration: none; font-size: 14px; font-weight: 700; }
+  .card button.detailbtn, .card button.linkbtn { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #38bdf8; background: #0f172a; color: #38bdf8; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .detail { border-top: 1px solid #334155; padding-top: 10px; display: none; flex-direction: column; gap: 12px; }
+  .detail.open { display: flex; }
+  .detail h3 { font-size: 13px; margin: 0 0 6px; color: #38bdf8; }
+  .detail .sec { display: flex; flex-direction: column; gap: 6px; }
+  .detail pre { margin: 0; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 10px; font-size: 11px; line-height: 1.5; max-height: 220px; overflow: auto; white-space: pre-wrap; word-break: break-all; color: #e2e8f0; }
+  .detail textarea.manual { width: 100%; height: 120px; background: #0f172a; border: 1px solid #f59e0b; border-radius: 8px; padding: 10px; font-size: 11px; color: #e2e8f0; }
+  .copybtn { align-self: flex-start; padding: 8px 14px; border-radius: 8px; border: 1px solid #475569; background: #1e293b; color: #e2e8f0; font-size: 13px; cursor: pointer; }
+  .copybtn.done { border-color: #22c55e; color: #22c55e; }
+  .status { font-size: 12px; color: #f59e0b; min-height: 1em; }
+  .guide { font-size: 12px; line-height: 1.7; color: #94a3b8; margin: 0; }
+  a.bmlink { display: inline-block; padding: 10px 14px; border-radius: 10px; background: #7c3aed; color: #fff; text-decoration: none; font-size: 14px; font-weight: 700; }
+  .noteurl { font-size: 13px; }
+  .noteurl a { color: #38bdf8; }
   .empty { grid-column: 1 / -1; text-align: center; color: #94a3b8; padding: 30px 0; }
-  footer { max-width: 960px; margin: 0 auto; padding: 0 16px 28px; color: #64748b; font-size: 12px; }
+  footer { max-width: 960px; margin: 0 auto; padding: 0 16px 28px; color: #64748b; font-size: 12px; line-height: 1.7; }
 </style>
 </head>
 <body>
 <header>
   <h1>🍳 Gemini 3分クッキング Webアプリ一覧</h1>
-  <div class="sub">「Gemini 3分クッキング」で作ったWebアプリを、カテゴリ別にまとめています。キーワードやタグで検索できます。</div>
+  <div class="sub">「Gemini 3分クッキング」で作った小道具を、カテゴリ別にまとめています。キーワードやタグで検索できます。各アイテムの「詳細」から、プロンプトとブックマークレットの全文が見られます。</div>
   <input id="q" class="search" type="search" placeholder="検索：タイトル・用途・タグ・日付（例：結露、プロンプト、20261222）">
 </header>
 <nav class="cats" id="cats"></nav>
 <div class="count" id="count"></div>
+<div class="singlebar" id="singlebar" style="display:none"><a href="#" id="backall">← 全件表示に戻る</a></div>
 <main id="list"></main>
-<footer>Gemini 3分クッキング Webアプリ集 ／ データはカテゴリ別JSON（data/*.json）で管理しています。</footer>
+<footer>Gemini 3分クッキング Webアプリ集 ／ データはカテゴリ別JSON（data/*.json）とカテゴリ別全文データ（data/texts-*.json）で管理しています。</footer>
 <script>
 var CATEGORIES = ['heat', 'fluid', 'electric', 'mechanics', 'body', 'info', 'play'];
 var allApps = [];
 var activeCat = 'all';
 var keyword = '';
+var singleId = null;
+var textsCatCache = {};
+
+function loadTexts(cat) {
+  if (!textsCatCache[cat]) {
+    textsCatCache[cat] = fetch('data/texts-' + cat + '.json').then(function (r) { return r.json(); });
+  }
+  return textsCatCache[cat];
+}
 
 function fmtDate(d) {
   return d.slice(0, 4) + '/' + d.slice(4, 6) + '/' + d.slice(6, 8);
+}
+
+function directLink(a) {
+  return location.origin + location.pathname + '#' + a.id;
+}
+
+/* ---- mobile-safe copy: clipboard API -> execCommand -> manual select ---- */
+function setStatus(el, msg) { if (el) el.textContent = msg || ''; }
+
+function copyText(text, btn, host, statusEl) {
+  function done() {
+    if (btn) { var o = btn.textContent; btn.textContent = 'コピーしました ✓'; btn.classList.add('done');
+      setTimeout(function () { btn.textContent = o; btn.classList.remove('done'); }, 2000); }
+    setStatus(statusEl, '');
+  }
+  function manual() {
+    if (!host) { setStatus(statusEl, '自動コピーできませんでした。テキストを長押しでコピーしてください。'); return; }
+    host.innerHTML = '';
+    var ta = document.createElement('textarea');
+    ta.className = 'manual';
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    host.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    setStatus(statusEl, 'テキストを選択状態にしました。長押し（右クリック）でコピーしてください。');
+  }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done, function () { legacy(); });
+  } else { legacy(); }
+  function legacy() {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0'; ta.style.left = '0';
+    ta.style.width = '2em'; ta.style.height = '2em';
+    ta.style.opacity = '0.01';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) done(); else manual();
+  }
 }
 
 function renderCats(counts) {
@@ -62,16 +138,97 @@ function renderCats(counts) {
     var n = def.id === 'all' ? allApps.length : counts[def.id];
     b.textContent = def.label + '（' + n + '）';
     if (activeCat === def.id) b.className = 'active';
-    b.onclick = function () { activeCat = def.id; render(); };
+    b.onclick = function () { activeCat = def.id; singleId = null; render(); };
     nav.appendChild(b);
   });
 }
 
 function matches(a) {
+  if (singleId) return a.id === singleId || a.key === singleId;
   if (activeCat !== 'all' && a.category !== activeCat) return false;
   if (!keyword) return true;
-  var hay = (a.title + ' ' + a.purpose + ' ' + a.tags.join(' ') + ' ' + a.date + ' ' + fmtDate(a.date) + ' ' + a.label).toLowerCase();
+  var hay = (a.title + ' ' + a.purpose + ' ' + a.tags.join(' ') + ' ' + a.date + ' ' + fmtDate(a.date) + ' ' + a.label + ' ' + a.id).toLowerCase();
   return keyword.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+}
+
+function buildDetail(a, detail) {
+  detail.innerHTML = '';
+  /* direct link */
+  var sec0 = document.createElement('div'); sec0.className = 'sec';
+  var h0 = document.createElement('h3'); h0.textContent = '🔗 このアイテムへの直接リンク'; sec0.appendChild(h0);
+  var row0 = document.createElement('div'); row0.className = 'btnrow';
+  var st0 = document.createElement('div'); st0.className = 'status';
+  var cb0 = document.createElement('button'); cb0.className = 'copybtn'; cb0.textContent = '直接リンクをコピー';
+  cb0.onclick = function () { copyText(directLink(a), cb0, null, st0); };
+  row0.appendChild(cb0); sec0.appendChild(row0); sec0.appendChild(st0);
+  var urlLine = document.createElement('div'); urlLine.className = 'noteurl'; urlLine.textContent = directLink(a);
+  sec0.appendChild(urlLine);
+  detail.appendChild(sec0);
+  /* note link */
+  if (a.note_url) {
+    var secN = document.createElement('div'); secN.className = 'sec';
+    var hN = document.createElement('h3'); hN.textContent = '📝 note記事'; secN.appendChild(hN);
+    var nl = document.createElement('div'); nl.className = 'noteurl';
+    var na = document.createElement('a'); na.href = a.note_url; na.target = '_blank'; na.rel = 'noopener';
+    na.textContent = 'note記事を開く';
+    nl.appendChild(na); secN.appendChild(nl);
+    detail.appendChild(secN);
+  }
+  var loading = document.createElement('div');
+  loading.className = 'guide'; loading.textContent = '読み込み中…';
+  detail.appendChild(loading);
+  var p = loadTexts(a.category).then(function (map) { return map[a.texts] || {}; });
+  p.then(function (t) {
+    detail.removeChild(loading);
+    /* prompt */
+    var secP = document.createElement('div'); secP.className = 'sec';
+    var hP = document.createElement('h3'); hP.textContent = '⚙️ 一発作成プロンプト'; secP.appendChild(hP);
+    if (t.prompt) {
+      var hostP = document.createElement('div');
+      var preP = document.createElement('pre'); preP.textContent = t.prompt; hostP.appendChild(preP);
+      secP.appendChild(hostP);
+      var stP = document.createElement('div'); stP.className = 'status';
+      var cbP = document.createElement('button'); cbP.className = 'copybtn'; cbP.textContent = 'プロンプトをコピー';
+      cbP.onclick = function () { copyText(t.prompt, cbP, hostP, stP); };
+      secP.appendChild(cbP); secP.appendChild(stP);
+    } else {
+      var np = document.createElement('p'); np.className = 'guide'; np.textContent = 'この記事には一発作成プロンプトがありません。';
+      secP.appendChild(np);
+    }
+    detail.appendChild(secP);
+    /* bookmarklet */
+    var secB = document.createElement('div'); secB.className = 'sec';
+    var hB = document.createElement('h3'); hB.textContent = '📋 ブックマークレット'; secB.appendChild(hB);
+    if (t.bookmarklet) {
+      var bma = document.createElement('a');
+      bma.className = 'bmlink';
+      bma.textContent = '🔖 ' + a.title;
+      bma.setAttribute('href', t.bookmarklet);
+      bma.title = 'ブックマークバーへドラッグして登録';
+      var stB0 = document.createElement('div'); stB0.className = 'status';
+      bma.addEventListener('click', function (e) {
+        e.preventDefault();
+        setStatus(stB0, '登録方法は下の案内を見てください（PCはドラッグ、スマホはコピーして貼り付け）。');
+      });
+      secB.appendChild(bma); secB.appendChild(stB0);
+      var guide = document.createElement('p'); guide.className = 'guide';
+      guide.textContent = '登録方法：【PC】上のリンクをブラウザのブックマークバーへドラッグすると登録できます。【スマホ】下の「ブックマークレットをコピー」を押して、ブラウザのブックマークを新規作成（または既存ブックマークを編集）し、URL欄に貼り付けて保存してください。';
+      secB.appendChild(guide);
+      var hostB = document.createElement('div');
+      var preB = document.createElement('pre'); preB.textContent = t.bookmarklet; hostB.appendChild(preB);
+      secB.appendChild(hostB);
+      var stB = document.createElement('div'); stB.className = 'status';
+      var cbB = document.createElement('button'); cbB.className = 'copybtn'; cbB.textContent = 'ブックマークレットをコピー';
+      cbB.onclick = function () { copyText(t.bookmarklet, cbB, hostB, stB); };
+      secB.appendChild(cbB); secB.appendChild(stB);
+    } else {
+      var nb = document.createElement('p'); nb.className = 'guide'; nb.textContent = 'ブックマークレットはありません。';
+      secB.appendChild(nb);
+    }
+    detail.appendChild(secB);
+  }).catch(function () {
+    loading.textContent = '全文データの読み込みに失敗しました。';
+  });
 }
 
 function render() {
@@ -81,7 +238,11 @@ function render() {
   var list = document.getElementById('list');
   list.innerHTML = '';
   var shown = allApps.filter(matches);
-  document.getElementById('count').textContent = '全' + allApps.length + '件中 ' + shown.length + '件を表示（新しい順）';
+  document.getElementById('singlebar').style.display = singleId ? '' : 'none';
+  list.className = singleId ? 'single' : '';
+  document.getElementById('count').textContent = singleId
+    ? '直接リンクで指定されたアイテムを表示しています。'
+    : '全' + allApps.length + '件中 ' + shown.length + '件を表示（新しい順）';
   if (!shown.length) {
     var e = document.createElement('div');
     e.className = 'empty';
@@ -92,6 +253,7 @@ function render() {
   shown.forEach(function (a) {
     var card = document.createElement('div');
     card.className = 'card';
+    card.id = 'item-' + a.id;
     var cat = document.createElement('div');
     cat.className = 'cat';
     cat.textContent = a.label;
@@ -115,25 +277,77 @@ function render() {
       s.textContent = t;
       s.onclick = function () {
         document.getElementById('q').value = t;
-        keyword = t;
+        keyword = t; singleId = null;
         render();
       };
       tags.appendChild(s);
     });
     card.appendChild(tags);
-    var link = document.createElement('a');
-    link.className = 'open';
-    link.href = a.url;
-    link.textContent = '開く';
-    card.appendChild(link);
+    var btnrow = document.createElement('div'); btnrow.className = 'btnrow';
+    if (a.url) {
+      var link = document.createElement('a');
+      link.className = 'open';
+      link.href = a.url;
+      link.textContent = 'Webアプリを開く';
+      btnrow.appendChild(link);
+    }
+    var detail = document.createElement('div');
+    detail.className = 'detail';
+    var dbtn = document.createElement('button');
+    dbtn.className = 'detailbtn';
+    dbtn.textContent = '詳細（プロンプト等）';
+    var built = false;
+    function openDetail() {
+      detail.classList.add('open');
+      if (!built) { buildDetail(a, detail); built = true; }
+      dbtn.textContent = '詳細を閉じる';
+      try { history.replaceState(null, '', '#' + a.id); } catch (e) {}
+    }
+    function closeDetail() {
+      detail.classList.remove('open');
+      dbtn.textContent = '詳細（プロンプト等）';
+    }
+    dbtn.onclick = function () {
+      if (detail.classList.contains('open')) closeDetail(); else openDetail();
+    };
+    btnrow.appendChild(dbtn);
+    var lbtn = document.createElement('button');
+    lbtn.className = 'linkbtn';
+    lbtn.textContent = '🔗 リンクをコピー';
+    var lst = document.createElement('div'); lst.className = 'status';
+    lbtn.onclick = function () { copyText(directLink(a), lbtn, null, lst); };
+    btnrow.appendChild(lbtn);
+    card.appendChild(btnrow);
+    card.appendChild(lst);
+    card.appendChild(detail);
     list.appendChild(card);
+    if (singleId) openDetail();
   });
 }
 
 document.getElementById('q').addEventListener('input', function (e) {
   keyword = e.target.value.trim();
+  singleId = null;
   render();
 });
+
+document.getElementById('backall').addEventListener('click', function (e) {
+  e.preventDefault();
+  singleId = null;
+  try { history.pushState(null, '', location.pathname); } catch (err) {}
+  render();
+});
+
+function applyHash() {
+  var h = location.hash ? location.hash.slice(1) : '';
+  if (!h) { if (singleId) { singleId = null; render(); } return; }
+  var found = allApps.some(function (a) { return a.id === h || a.key === h; });
+  if (found) { singleId = h; keyword = ''; document.getElementById('q').value = ''; activeCat = 'all'; render();
+    var el = document.getElementById('item-' + h);
+    if (el) el.scrollIntoView();
+  }
+}
+window.addEventListener('hashchange', applyHash);
 
 Promise.all(CATEGORIES.map(function (c) {
   return fetch('data/' + c + '.json').then(function (r) { return r.json(); });
@@ -147,6 +361,7 @@ Promise.all(CATEGORIES.map(function (c) {
   });
   allApps.sort(function (a, b) { return b.date.localeCompare(a.date); });
   render();
+  applyHash();
 }).catch(function (err) {
   document.getElementById('count').textContent = 'データの読み込みに失敗しました。';
 });

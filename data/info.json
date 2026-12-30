@@ -3,40 +3,20 @@
  "label": "仕事と情報の段取り",
  "apps": [
   {
-   "date": "20261208",
-   "title": "📋 行動経済学・タスク分割＆言い訳雛形ジェネレーター",
-   "url": "20261208.html",
-   "purpose": "質問に答えると、タスクを分割する段取りと文面の雛形を作るプロンプトが組み上がるジェネレーター。",
+   "date": "20261226",
+   "title": "🗂️ 分類工学・山積み迷子回避プロンプト組み立てジェネレーター",
+   "url": "20261226.html",
+   "purpose": "質問に答えると、山積みの書類や物の迷子を避ける分類プラン作成用プロンプトが組み上がるジェネレーター。",
    "tags": [
-    "行動経済学",
-    "タスク管理",
+    "分類工学",
+    "整理",
     "プロンプト組み立て",
     "ジェネレーター"
-   ]
-  },
-  {
-   "date": "20261209",
-   "title": "🛠️ システム工学・例外ルートプロンプト組み立てジェネレーター",
-   "url": "20261209.html",
-   "purpose": "質問に答えると、例外的なケースへの対応ルートを考えるプラン作成用プロンプトが組み上がるジェネレーター。",
-   "tags": [
-    "システム工学",
-    "例外対応",
-    "プロンプト組み立て",
-    "ジェネレーター"
-   ]
-  },
-  {
-   "date": "20261211",
-   "title": "📥 情報工学・優先度制御プロンプト組み立てジェネレーター",
-   "url": "20261211.html",
-   "purpose": "質問に答えると、情報やタスクの優先度を制御する段取りプラン作成用プロンプトが組み上がるジェネレーター。",
-   "tags": [
-    "情報工学",
-    "優先度",
-    "プロンプト組み立て",
-    "ジェネレーター"
-   ]
+   ],
+   "id": "20261226",
+   "key": null,
+   "note_url": null,
+   "texts": "20261226"
   },
   {
    "date": "20261215",
@@ -48,19 +28,895 @@
     "移動",
     "プロンプト組み立て",
     "ジェネレーター"
-   ]
+   ],
+   "id": "20261215",
+   "key": null,
+   "note_url": null,
+   "texts": "20261215"
   },
   {
-   "date": "20261226",
-   "title": "🗂️ 分類工学・山積み迷子回避プロンプト組み立てジェネレーター",
-   "url": "20261226.html",
-   "purpose": "質問に答えると、山積みの書類や物の迷子を避ける分類プラン作成用プロンプトが組み上がるジェネレーター。",
+   "date": "20261211",
+   "title": "📥 情報工学・優先度制御プロンプト組み立てジェネレーター",
+   "url": "20261211.html",
+   "purpose": "質問に答えると、情報やタスクの優先度を制御する段取りプラン作成用プロンプトが組み上がるジェネレーター。",
    "tags": [
-    "分類工学",
-    "整理",
+    "情報工学",
+    "優先度",
     "プロンプト組み立て",
     "ジェネレーター"
-   ]
+   ],
+   "id": "20261211",
+   "key": null,
+   "note_url": null,
+   "texts": "20261211"
+  },
+  {
+   "date": "20261209",
+   "title": "🛠️ システム工学・例外ルートプロンプト組み立てジェネレーター",
+   "url": "20261209.html",
+   "purpose": "質問に答えると、例外的なケースへの対応ルートを考えるプラン作成用プロンプトが組み上がるジェネレーター。",
+   "tags": [
+    "システム工学",
+    "例外対応",
+    "プロンプト組み立て",
+    "ジェネレーター"
+   ],
+   "id": "20261209",
+   "key": null,
+   "note_url": null,
+   "texts": "20261209"
+  },
+  {
+   "date": "20261208",
+   "title": "📋 行動経済学・タスク分割＆言い訳雛形ジェネレーター",
+   "url": "20261208.html",
+   "purpose": "質問に答えると、タスクを分割する段取りと文面の雛形を作るプロンプトが組み上がるジェネレーター。",
+   "tags": [
+    "行動経済学",
+    "タスク管理",
+    "プロンプト組み立て",
+    "ジェネレーター"
+   ],
+   "id": "20261208",
+   "key": null,
+   "note_url": null,
+   "texts": "20261208"
+  },
+  {
+   "date": "20260818",
+   "title": "タスク仕分けマトリクス",
+   "url": "20260818.html",
+   "purpose": "タスクをマトリクスで仕分ける（Webアプリ版あり）。",
+   "tags": [
+    "タスク仕分けマトリクス",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260818",
+   "key": "n9a0c7bab8cc3",
+   "note_url": "https://note.com/nifty_sheep7386/n/n9a0c7bab8cc3",
+   "texts": "n9a0c7bab8cc3"
+  },
+  {
+   "date": "20260810",
+   "title": "黄金比画像トリミング",
+   "url": "20260810.html",
+   "purpose": "画像を黄金比・白銀比でトリミングする（Webアプリ版あり）。",
+   "tags": [
+    "黄金比画像トリミング",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260810",
+   "key": "nb41c2cfa45cd",
+   "note_url": "https://note.com/nifty_sheep7386/n/nb41c2cfa45cd",
+   "texts": "nb41c2cfa45cd"
+  },
+  {
+   "date": "20260720",
+   "title": "簡易しおり",
+   "url": null,
+   "purpose": "ページの途中に付ける簡易しおり。",
+   "tags": [
+    "簡易しおり",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260720",
+   "key": "n39ebac4a568d",
+   "note_url": "https://note.com/nifty_sheep7386/n/n39ebac4a568d",
+   "texts": "n39ebac4a568d"
+  },
+  {
+   "date": "20260715",
+   "title": "夏休みの宿題1日何ページ？",
+   "url": null,
+   "purpose": "夏休みの宿題を終わらせるための1日あたりページ数を計算する。",
+   "tags": [
+    "夏休みの宿題1日何ページ？",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260715",
+   "key": "n62d478cfdb70",
+   "note_url": "https://note.com/nifty_sheep7386/n/n62d478cfdb70",
+   "texts": "n62d478cfdb70"
+  },
+  {
+   "date": "20260712",
+   "title": "資産2倍カウンター(72の法則)",
+   "url": null,
+   "purpose": "72の法則で資産が2倍になる年数を数えるカウンター。",
+   "tags": [
+    "資産2倍カウンター",
+    "72の法則",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260712",
+   "key": "n609c1962541f",
+   "note_url": "https://note.com/nifty_sheep7386/n/n609c1962541f",
+   "texts": "n609c1962541f"
+  },
+  {
+   "date": "20260705",
+   "title": "アイキャッチ画像（1280×670）",
+   "url": "20260705.html",
+   "purpose": "note記事のアイキャッチ画像（1280×670）を作る（Webアプリ版あり）。",
+   "tags": [
+    "アイキャッチ画像",
+    "1280×670",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260705",
+   "key": "n9ea2810dfef3",
+   "note_url": "https://note.com/nifty_sheep7386/n/n9ea2810dfef3",
+   "texts": "n9ea2810dfef3"
+  },
+  {
+   "date": "20260701",
+   "title": "ブラウザ画面録画",
+   "url": null,
+   "purpose": "ブラウザの画面を録画する。",
+   "tags": [
+    "ブラウザ画面録画",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260701",
+   "key": "n3e4d1064ce02",
+   "note_url": "https://note.com/nifty_sheep7386/n/n3e4d1064ce02",
+   "texts": "n3e4d1064ce02"
+  },
+  {
+   "date": "20260628",
+   "title": "カラーデザイン5色調和チェック",
+   "url": null,
+   "purpose": "5色のカラーデザインの調和をチェックする。",
+   "tags": [
+    "カラーデザイン5色調和チェック",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260628",
+   "key": "n8db625ea867e",
+   "note_url": "https://note.com/nifty_sheep7386/n/n8db625ea867e",
+   "texts": "n8db625ea867e"
+  },
+  {
+   "date": "20260625",
+   "title": "サブスクコスパ並べて確認",
+   "url": null,
+   "purpose": "サブスクのコスパを並べて確認する。",
+   "tags": [
+    "サブスクコスパ並べて確認",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260625",
+   "key": "nd2c72f3eb4f2",
+   "note_url": "https://note.com/nifty_sheep7386/n/nd2c72f3eb4f2",
+   "texts": "nd2c72f3eb4f2"
+  },
+  {
+   "date": "20260623",
+   "title": "どっちが安いか比較",
+   "url": null,
+   "purpose": "2つの商品の容量と価格から、どちらが割安かを比べる。",
+   "tags": [
+    "どっちが安いか比較",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260623",
+   "key": "n03f97f485dd4",
+   "note_url": "https://note.com/nifty_sheep7386/n/n03f97f485dd4",
+   "texts": "n03f97f485dd4"
+  },
+  {
+   "date": "20260621",
+   "title": "長文頻出単語チェック",
+   "url": null,
+   "purpose": "長文に出てくる頻出単語を数える。",
+   "tags": [
+    "長文頻出単語チェック",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260621",
+   "key": "n444c77c18e10",
+   "note_url": "https://note.com/nifty_sheep7386/n/n444c77c18e10",
+   "texts": "n444c77c18e10"
+  },
+  {
+   "date": "20260619",
+   "title": "光から色へ、三原色チェック",
+   "url": null,
+   "purpose": "スポイトで拾った色をRGBとCMYKの成分で確認する。",
+   "tags": [
+    "光から色へ、三原色チェック",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260619",
+   "key": "n0c454d198890",
+   "note_url": "https://note.com/nifty_sheep7386/n/n0c454d198890",
+   "texts": "n0c454d198890"
+  },
+  {
+   "date": "20260617",
+   "title": "一発割り勘レジ",
+   "url": null,
+   "purpose": "割り勘の金額を計算する一発レジ。",
+   "tags": [
+    "一発割り勘レジ",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260617",
+   "key": "n99172e99b2ce",
+   "note_url": "https://note.com/nifty_sheep7386/n/n99172e99b2ce",
+   "texts": "n99172e99b2ce"
+  },
+  {
+   "date": "20260614",
+   "title": "自動スクロール",
+   "url": null,
+   "purpose": "ページを自動でスクロールする。",
+   "tags": [
+    "自動スクロール",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260614",
+   "key": "na5b6e8b099df",
+   "note_url": "https://note.com/nifty_sheep7386/n/na5b6e8b099df",
+   "texts": "na5b6e8b099df"
+  },
+  {
+   "date": "20260612",
+   "title": "QRコード作成",
+   "url": null,
+   "purpose": "QRコードを作成する。",
+   "tags": [
+    "QRコード作成",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260612",
+   "key": "nbb331d9fa3eb",
+   "note_url": "https://note.com/nifty_sheep7386/n/nbb331d9fa3eb",
+   "texts": "nbb331d9fa3eb"
+  },
+  {
+   "date": "20260608",
+   "title": "虫食いテキスト作成",
+   "url": null,
+   "purpose": "虫食いテキスト（穴埋め問題風）を作る。",
+   "tags": [
+    "虫食いテキスト作成",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260608",
+   "key": "nba2c5601a7e2",
+   "note_url": "https://note.com/nifty_sheep7386/n/nba2c5601a7e2",
+   "texts": "nba2c5601a7e2"
+  },
+  {
+   "date": "20260607",
+   "title": "テキストビューア",
+   "url": null,
+   "purpose": "ローカルのテキストファイルを読み込んで表示する。",
+   "tags": [
+    "テキストビューア",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260607",
+   "key": "n0e5de34a0bd3",
+   "note_url": "https://note.com/nifty_sheep7386/n/n0e5de34a0bd3",
+   "texts": "n0e5de34a0bd3"
+  },
+  {
+   "date": "20260605",
+   "title": "スマホ・フォント大きめシミュレータ",
+   "url": null,
+   "purpose": "クリップボードの文章を指定文字数で改行し、スマホで読みやすく整える。",
+   "tags": [
+    "スマホ",
+    "フォント大きめシミュレータ",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260605",
+   "key": "n15f1dd0779ad",
+   "note_url": "https://note.com/nifty_sheep7386/n/n15f1dd0779ad",
+   "texts": "n15f1dd0779ad"
+  },
+  {
+   "date": "20260604",
+   "title": "辞書サイトで調べる",
+   "url": null,
+   "purpose": "クリップボードの言葉を辞書サイトで調べる。",
+   "tags": [
+    "辞書サイトで調べる",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260604",
+   "key": "n299880faf125",
+   "note_url": "https://note.com/nifty_sheep7386/n/n299880faf125",
+   "texts": "n299880faf125"
+  },
+  {
+   "date": "20260603",
+   "title": "即席オーディオブック化",
+   "url": null,
+   "purpose": "テキストを即席でオーディオブック化（読み上げ）する。",
+   "tags": [
+    "即席オーディオブック化",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260603",
+   "key": "nd7866e525d41",
+   "note_url": "https://note.com/nifty_sheep7386/n/nd7866e525d41",
+   "texts": "nd7866e525d41"
+  },
+  {
+   "date": "20260602",
+   "title": "note記事タグ用プロンプト作成",
+   "url": null,
+   "purpose": "note記事のタグ用プロンプトを作成する。",
+   "tags": [
+    "note記事タグ用プロンプト作成",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260602",
+   "key": "n7dc84fe1e48b",
+   "note_url": "https://note.com/nifty_sheep7386/n/n7dc84fe1e48b",
+   "texts": "n7dc84fe1e48b"
+  },
+  {
+   "date": "20260601",
+   "title": "40文字以上読点なし検出",
+   "url": null,
+   "purpose": "40文字以上読点のない文を検出する文章チェック。",
+   "tags": [
+    "40文字以上読点なし検出",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260601",
+   "key": "n349d4089d6eb",
+   "note_url": "https://note.com/nifty_sheep7386/n/n349d4089d6eb",
+   "texts": "n349d4089d6eb"
+  },
+  {
+   "date": "20260531",
+   "title": "読了時間チェック",
+   "url": null,
+   "purpose": "文章の読了時間をチェックする。",
+   "tags": [
+    "読了時間チェック",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260531",
+   "key": "ncf880442521a",
+   "note_url": "https://note.com/nifty_sheep7386/n/ncf880442521a",
+   "texts": "ncf880442521a"
+  },
+  {
+   "date": "20260530",
+   "title": "カッコ閉じ忘れチェック",
+   "url": null,
+   "purpose": "カッコの閉じ忘れをチェックする。",
+   "tags": [
+    "カッコ閉じ忘れチェック",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260530",
+   "key": "nccf698edcde8",
+   "note_url": "https://note.com/nifty_sheep7386/n/nccf698edcde8",
+   "texts": "nccf698edcde8"
+  },
+  {
+   "date": "20260529",
+   "title": "色彩数理アドバイザー",
+   "url": null,
+   "purpose": "色の組み合わせを数理的に助言するアドバイザー。",
+   "tags": [
+    "色彩数理アドバイザー",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260529",
+   "key": "n3ca9e0dff5cf",
+   "note_url": "https://note.com/nifty_sheep7386/n/n3ca9e0dff5cf",
+   "texts": "n3ca9e0dff5cf"
+  },
+  {
+   "date": "20260528",
+   "title": "差分日数電卓",
+   "url": null,
+   "purpose": "2つの日付の差分日数を計算する電卓。",
+   "tags": [
+    "差分日数電卓",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260528",
+   "key": "n6a01d823c943",
+   "note_url": "https://note.com/nifty_sheep7386/n/n6a01d823c943",
+   "texts": "n6a01d823c943"
+  },
+  {
+   "date": "20260527",
+   "title": "数字3桁カンマ区切り",
+   "url": null,
+   "purpose": "数字を3桁カンマ区切りに整形する。",
+   "tags": [
+    "数字3桁カンマ区切り",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260527",
+   "key": "n35d13a3f5ebd",
+   "note_url": "https://note.com/nifty_sheep7386/n/n35d13a3f5ebd",
+   "texts": "n35d13a3f5ebd"
+  },
+  {
+   "date": "20260526",
+   "title": "生誕祭計算機",
+   "url": null,
+   "purpose": "生誕祭（誕生日）までの日数などを計算する。",
+   "tags": [
+    "生誕祭計算機",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260526",
+   "key": "n451d1e7b663e",
+   "note_url": "https://note.com/nifty_sheep7386/n/n451d1e7b663e",
+   "texts": "n451d1e7b663e"
+  },
+  {
+   "date": "20260524",
+   "title": "。で2行改行",
+   "url": null,
+   "purpose": "「。」ごとに2行改行して読みやすく整える。",
+   "tags": [
+    "。で2行改行",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260524",
+   "key": "n541c18a707f3",
+   "note_url": "https://note.com/nifty_sheep7386/n/n541c18a707f3",
+   "texts": "n541c18a707f3"
+  },
+  {
+   "date": "20260523",
+   "title": "カッコ付け",
+   "url": null,
+   "purpose": "テキストにカッコを付ける。",
+   "tags": [
+    "カッコ付け",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260523",
+   "key": "ndf6b4f708769",
+   "note_url": "https://note.com/nifty_sheep7386/n/ndf6b4f708769",
+   "texts": "ndf6b4f708769"
+  },
+  {
+   "date": "20260522",
+   "title": "全選択コピー(スマホで便利！)",
+   "url": null,
+   "purpose": "ページの内容を全選択してコピーする（スマホで便利）。",
+   "tags": [
+    "全選択コピー",
+    "スマホで便利！",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260522",
+   "key": "nc7f2bee5a5f7",
+   "note_url": "https://note.com/nifty_sheep7386/n/nc7f2bee5a5f7",
+   "texts": "nc7f2bee5a5f7"
+  },
+  {
+   "date": "20260521",
+   "title": "タブの電光(?)掲示板化",
+   "url": null,
+   "purpose": "タブを電光掲示板のように使う。",
+   "tags": [
+    "タブの電光",
+    "掲示板化",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260521",
+   "key": "nd5291a270f22",
+   "note_url": "https://note.com/nifty_sheep7386/n/nd5291a270f22",
+   "texts": "nd5291a270f22"
+  },
+  {
+   "date": "20260520",
+   "title": "音声メモ帳",
+   "url": "20260520.html",
+   "purpose": "新しいタブをそのまま編集できる即席メモ帳。",
+   "tags": [
+    "音声メモ帳",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260520",
+   "key": "nda68de47d5d9",
+   "note_url": "https://note.com/nifty_sheep7386/n/nda68de47d5d9",
+   "texts": "nda68de47d5d9"
+  },
+  {
+   "date": "20260517",
+   "title": "即席メモ帳",
+   "url": "20260517.html",
+   "purpose": "新しいタブをそのまま編集できる即席メモ帳。",
+   "tags": [
+    "即席メモ帳",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260517",
+   "key": "n59deaff4ea0a",
+   "note_url": "https://note.com/nifty_sheep7386/n/n59deaff4ea0a",
+   "texts": "n59deaff4ea0a"
+  },
+  {
+   "date": "20260513",
+   "title": "縦書き変換器",
+   "url": null,
+   "purpose": "文章を縦書き表示に変換する。",
+   "tags": [
+    "縦書き変換器",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260513",
+   "key": "n553adf80ff39",
+   "note_url": "https://note.com/nifty_sheep7386/n/n553adf80ff39",
+   "texts": "n553adf80ff39"
+  },
+  {
+   "date": "20260512",
+   "title": "キーワードリンク埋め込み",
+   "url": null,
+   "purpose": "キーワードにリンクを埋め込む。",
+   "tags": [
+    "キーワードリンク埋め込み",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260512",
+   "key": "n97e4571af40c",
+   "note_url": "https://note.com/nifty_sheep7386/n/n97e4571af40c",
+   "texts": "n97e4571af40c"
+  },
+  {
+   "date": "20260511",
+   "title": "一覧並べ替え",
+   "url": null,
+   "purpose": "一覧テキストを並べ替える。",
+   "tags": [
+    "一覧並べ替え",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260511",
+   "key": "n33da0afb0996",
+   "note_url": "https://note.com/nifty_sheep7386/n/n33da0afb0996",
+   "texts": "n33da0afb0996"
+  },
+  {
+   "date": "20260510",
+   "title": "全角英数クリーナー",
+   "url": null,
+   "purpose": "全角英数を半角に整えるクリーナー。",
+   "tags": [
+    "全角英数クリーナー",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260510",
+   "key": "n473f2f012ae2",
+   "note_url": "https://note.com/nifty_sheep7386/n/n473f2f012ae2",
+   "texts": "n473f2f012ae2"
+  },
+  {
+   "date": "20260507",
+   "title": "URL%クリーナー",
+   "url": null,
+   "purpose": "URLの%エンコードを整えるクリーナー。",
+   "tags": [
+    "URL%クリーナー",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260507",
+   "key": "nae2be65c72a9",
+   "note_url": "https://note.com/nifty_sheep7386/n/nae2be65c72a9",
+   "texts": "nae2be65c72a9"
+  },
+  {
+   "date": "20260506",
+   "title": "満年齢計算機",
+   "url": null,
+   "purpose": "生年月日から満年齢を正確に計算する。",
+   "tags": [
+    "満年齢計算機",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260506",
+   "key": "n125c0672e5cb",
+   "note_url": "https://note.com/nifty_sheep7386/n/n125c0672e5cb",
+   "texts": "n125c0672e5cb"
+  },
+  {
+   "date": "20260505",
+   "title": "コピー内容切り替え機",
+   "url": null,
+   "purpose": "コピーする内容を切り替える小道具。",
+   "tags": [
+    "コピー内容切り替え機",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260505",
+   "key": "n6fcd236b5091",
+   "note_url": "https://note.com/nifty_sheep7386/n/n6fcd236b5091",
+   "texts": "n6fcd236b5091"
+  },
+  {
+   "date": "20260504",
+   "title": "揮発性ブックマーク",
+   "url": null,
+   "purpose": "一時的なメモ用途の揮発性ブックマーク。",
+   "tags": [
+    "揮発性ブックマーク",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260504",
+   "key": "n380a139ac558",
+   "note_url": "https://note.com/nifty_sheep7386/n/n380a139ac558",
+   "texts": "n380a139ac558"
+  },
+  {
+   "date": "20260502",
+   "title": "一撃コピー＆秒速執筆ジャンプ",
+   "url": null,
+   "purpose": "一撃コピーから秒速で執筆画面へジャンプする。",
+   "tags": [
+    "一撃コピー",
+    "秒速執筆ジャンプ",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260502",
+   "key": "n847f1cd631e1",
+   "note_url": "https://note.com/nifty_sheep7386/n/n847f1cd631e1",
+   "texts": "n847f1cd631e1"
+  },
+  {
+   "date": "20260501",
+   "title": "エゴサジャンプ",
+   "url": null,
+   "purpose": "自分の名前などでエゴサ検索へジャンプする。",
+   "tags": [
+    "エゴサジャンプ",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260501",
+   "key": "nffaa5a71801f",
+   "note_url": "https://note.com/nifty_sheep7386/n/nffaa5a71801f",
+   "texts": "nffaa5a71801f"
+  },
+  {
+   "date": "20260429",
+   "title": "タブ開きすぎ警報(PC限定)",
+   "url": null,
+   "purpose": "開いているタブの数を数えて開きすぎを警告する。",
+   "tags": [
+    "タブ開きすぎ警報",
+    "PC限定",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260429",
+   "key": "n33f03a1dfd02",
+   "note_url": "https://note.com/nifty_sheep7386/n/n33f03a1dfd02",
+   "texts": "n33f03a1dfd02"
+  },
+  {
+   "date": "20260425",
+   "title": "Google最新絞り込み",
+   "url": null,
+   "purpose": "Google検索を最新の条件で絞り込む。",
+   "tags": [
+    "Google最新絞り込み",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260425",
+   "key": "n680250d23f51",
+   "note_url": "https://note.com/nifty_sheep7386/n/n680250d23f51",
+   "texts": "n680250d23f51"
+  },
+  {
+   "date": "20260423",
+   "title": "あなたの記事の体重計",
+   "url": null,
+   "purpose": "note記事の重さ（文字数など）を測る体重計。",
+   "tags": [
+    "あなたの記事の体重計",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260423",
+   "key": "nb2be2dee139c",
+   "note_url": "https://note.com/nifty_sheep7386/n/nb2be2dee139c",
+   "texts": "nb2be2dee139c"
+  },
+  {
+   "date": "20260422",
+   "title": "ブラウザ印刷ボタン",
+   "url": null,
+   "purpose": "ブラウザの印刷を開くボタン。",
+   "tags": [
+    "ブラウザ印刷ボタン",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260422",
+   "key": "ndbfca7ca3e6b",
+   "note_url": "https://note.com/nifty_sheep7386/n/ndbfca7ca3e6b",
+   "texts": "ndbfca7ca3e6b"
+  },
+  {
+   "date": "20260420",
+   "title": "ブラウザだけで時間お知らせ(note記事集中に便利)",
+   "url": null,
+   "purpose": "ブラウザだけで時間を知らせる（note執筆の集中用）。",
+   "tags": [
+    "ブラウザだけで時間お知らせ",
+    "note記事集中に便利",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260420",
+   "key": "n9e37ca8654be",
+   "note_url": "https://note.com/nifty_sheep7386/n/n9e37ca8654be",
+   "texts": "n9e37ca8654be"
+  },
+  {
+   "date": "20260419",
+   "title": "ブラウザだけで集中時間タイマー",
+   "url": null,
+   "purpose": "ブラウザだけで使える集中時間タイマー。",
+   "tags": [
+    "ブラウザだけで集中時間タイマー",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260419",
+   "key": "n9bc215d642fb",
+   "note_url": "https://note.com/nifty_sheep7386/n/n9bc215d642fb",
+   "texts": "n9bc215d642fb"
+  },
+  {
+   "date": "20260418",
+   "title": "ブラウザだけでカラーコードコピー",
+   "url": null,
+   "purpose": "ブラウザだけでカラーコードをコピーする。",
+   "tags": [
+    "ブラウザだけでカラーコードコピー",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260418",
+   "key": "nbbe82a7c1a19",
+   "note_url": "https://note.com/nifty_sheep7386/n/nbbe82a7c1a19",
+   "texts": "nbbe82a7c1a19"
+  },
+  {
+   "date": "20260417",
+   "title": "AIからの回答を簡単まるっとコピー(NotebookLM向け)",
+   "url": null,
+   "purpose": "AIからの回答をまるっとコピーする（note特化の小道具）。",
+   "tags": [
+    "AIからの回答を簡単まるっとコピー",
+    "NotebookLM向け",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260417",
+   "key": "nda45a824205e",
+   "note_url": "https://note.com/nifty_sheep7386/n/nda45a824205e",
+   "texts": "nda45a824205e"
+  },
+  {
+   "date": "20260416",
+   "title": "AIからの回答を簡単まるっとコピー",
+   "url": null,
+   "purpose": "AIからの回答をまるっとコピーする（note特化の小道具）。",
+   "tags": [
+    "AIからの回答を簡単まるっとコピー",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260416",
+   "key": "n66f7e73763bd",
+   "note_url": "https://note.com/nifty_sheep7386/n/n66f7e73763bd",
+   "texts": "n66f7e73763bd"
+  },
+  {
+   "date": "20260415",
+   "title": "AI記事から**を消す(note特化型)",
+   "url": null,
+   "purpose": "AI記事から「**」を取り除く（note特化）。",
+   "tags": [
+    "AI記事から**を消す",
+    "note特化型",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260415",
+   "key": "n6ddcc7f6e69f",
+   "note_url": "https://note.com/nifty_sheep7386/n/n6ddcc7f6e69f",
+   "texts": "n6ddcc7f6e69f"
+  },
+  {
+   "date": "20260414",
+   "title": "タイトル＋URL一撃コピー(note特化型)",
+   "url": null,
+   "purpose": "note記事のタイトルとURLを一撃でコピーする（note特化）。",
+   "tags": [
+    "タイトル＋URL一撃コピー",
+    "note特化型",
+    "ブックマークレット",
+    "仕事と情報の段取り"
+   ],
+   "id": "20260414",
+   "key": "n39da458dba96",
+   "note_url": "https://note.com/nifty_sheep7386/n/n39da458dba96",
+   "texts": "n39da458dba96"
   }
  ]
 }
