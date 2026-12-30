@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>音声メモ帳</title>
+</head>
+<body>
+  <script>
+  // 単体HTML実行用に変換されたコード
+  void((function(){var w=window;if(w){var d=w.document,b=d.body,c=d.createElement('div'),btn=d.createElement('button'),txt=d.createElement('textarea'),status=d.createElement('div'),rec=null,active=false;d.title='Voice to Text';b.style.margin='0';b.style.padding='30px';b.style.background='%23f5f0e1';b.style.fontFamily='sans-serif';b.style.display='flex';b.style.flexDirection='column';b.style.alignItems='center';b.style.gap='20px';status.style.color='%234a3c31';status.style.fontSize='16px';status.innerText='待機中';btn.style.padding='12px 24px';btn.style.fontSize='16px';btn.style.border='none';btn.style.borderRadius='4px';btn.style.cursor='pointer';btn.style.background='%234a3c31';btn.style.color='%23fff';btn.style.fontWeight='bold';btn.innerText='音声認識 スタート';txt.style.width='90%25';txt.style.maxWidth='600px';txt.style.height='300px';txt.style.padding='15px';txt.style.fontSize='16px';txt.style.borderRadius='6px';txt.style.border='1px solid %234a3c31';txt.style.background='%23fff';txt.style.color='%23000';c.style.display='flex';c.style.flexDirection='column';c.style.alignItems='center';c.style.gap='15px';c.style.width='100%25';c.appendChild(btn);c.appendChild(status);c.appendChild(txt);b.appendChild(c);var Speech=w.SpeechRecognition||w.webkitSpeechRecognition;if(!Speech){status.innerText='お使いのブラウザは音声認識に対応していません';btn.style.opacity='0.5';btn.style.cursor='not-allowed';return;}rec=new Speech();rec.lang='ja-JP';rec.continuous=true;rec.interimResults=true;rec.onstart=function(){status.innerText='音声認識中... お喋りしてください';btn.innerText='ストップ';btn.style.background='%23d9534f';};rec.onend=function(){active=false;status.innerText='停止中';btn.innerText='音声認識 スタート';btn.style.background='%234a3c31';};rec.onresult=function(e){var text='';for(var i=e.resultIndex;i<e.results.length;++i){if(e.results[i].isFinal){txt.value+=e.results[i][0].transcript;}}};rec.onerror=function(e){status.innerText='エラー発生: '+e.error;};btn.addEventListener('click',function(){if(!active){rec.start();active=true;}else{rec.stop();active=false;}});}})());
+  </script>
+</body>
+</html>
