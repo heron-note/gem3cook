@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini 3分クッキング Webアプリ一覧</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", sans-serif; background: #0f172a; color: #f8fafc; }
+  header { padding: 20px 16px 8px; max-width: 960px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; line-height: 1.4; }
+  .sub { color: #94a3b8; font-size: 13px; margin-bottom: 14px; }
+  .search { width: 100%; padding: 12px 14px; font-size: 16px; border-radius: 10px; border: 1px solid #475569; background: #1e293b; color: #f8fafc; }
+  .search::placeholder { color: #64748b; }
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px 4px; max-width: 960px; margin: 0 auto; }
+  .cats button { padding: 8px 14px; border-radius: 999px; border: 1px solid #475569; background: #1e293b; color: #e2e8f0; font-size: 13px; cursor: pointer; }
+  .cats button.active { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 700; }
+  .count { max-width: 960px; margin: 0 auto; padding: 10px 16px 0; color: #94a3b8; font-size: 13px; }
+  main { max-width: 960px; margin: 0 auto; padding: 12px 16px 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .card .cat { font-size: 11px; color: #38bdf8; font-weight: 700; }
+  .card h2 { font-size: 16px; margin: 0; line-height: 1.45; }
+  .card .date { font-size: 12px; color: #94a3b8; }
+  .card .purpose { font-size: 13px; line-height: 1.6; color: #e2e8f0; margin: 0; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 11px; background: #0f172a; border: 1px solid #475569; color: #cbd5e1; border-radius: 999px; padding: 3px 9px; cursor: pointer; }
+  .card a.open { display: inline-block; text-align: center; padding: 10px; border-radius: 10px; background: #0284c7; color: #fff; text-decoration: none; font-size: 14px; font-weight: 700; }
+  .empty { grid-column: 1 / -1; text-align: center; color: #94a3b8; padding: 30px 0; }
+  footer { max-width: 960px; margin: 0 auto; padding: 0 16px 28px; color: #64748b; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🍳 Gemini 3分クッキング Webアプリ一覧</h1>
+  <div class="sub">「Gemini 3分クッキング」で作ったWebアプリを、カテゴリ別にまとめています。キーワードやタグで検索できます。</div>
+  <input id="q" class="search" type="search" placeholder="検索：タイトル・用途・タグ・日付（例：結露、プロンプト、20261222）">
+</header>
+<nav class="cats" id="cats"></nav>
+<div class="count" id="count"></div>
+<main id="list"></main>
+<footer>Gemini 3分クッキング Webアプリ集 ／ データはカテゴリ別JSON（data/*.json）で管理しています。</footer>
+<script>
+var CATEGORIES = ['heat', 'fluid', 'electric', 'mechanics', 'body', 'info', 'play'];
+var allApps = [];
+var activeCat = 'all';
+var keyword = '';
+
+function fmtDate(d) {
+  return d.slice(0, 4) + '/' + d.slice(4, 6) + '/' + d.slice(6, 8);
+}
+
+function renderCats(counts) {
+  var nav = document.getElementById('cats');
+  nav.innerHTML = '';
+  var defs = [{ id: 'all', label: '全て' }];
+  CATEGORIES.forEach(function (c) {
+    var found = allApps.filter(function (a) { return a.category === c; });
+    if (found.length) defs.push({ id: c, label: found[0].label });
+  });
+  defs.forEach(function (def) {
+    var b = document.createElement('button');
+    var n = def.id === 'all' ? allApps.length : counts[def.id];
+    b.textContent = def.label + '（' + n + '）';
+    if (activeCat === def.id) b.className = 'active';
+    b.onclick = function () { activeCat = def.id; render(); };
+    nav.appendChild(b);
+  });
+}
+
+function matches(a) {
+  if (activeCat !== 'all' && a.category !== activeCat) return false;
+  if (!keyword) return true;
+  var hay = (a.title + ' ' + a.purpose + ' ' + a.tags.join(' ') + ' ' + a.date + ' ' + fmtDate(a.date) + ' ' + a.label).toLowerCase();
+  return keyword.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+}
+
+function render() {
+  var counts = {};
+  allApps.forEach(function (a) { counts[a.category] = (counts[a.category] || 0) + 1; });
+  renderCats(counts);
+  var list = document.getElementById('list');
+  list.innerHTML = '';
+  var shown = allApps.filter(matches);
+  document.getElementById('count').textContent = '全' + allApps.length + '件中 ' + shown.length + '件を表示（新しい順）';
+  if (!shown.length) {
+    var e = document.createElement('div');
+    e.className = 'empty';
+    e.textContent = '見つかりませんでした。検索語を変えてみてください。';
+    list.appendChild(e);
+    return;
+  }
+  shown.forEach(function (a) {
+    var card = document.createElement('div');
+    card.className = 'card';
+    var cat = document.createElement('div');
+    cat.className = 'cat';
+    cat.textContent = a.label;
+    card.appendChild(cat);
+    var h = document.createElement('h2');
+    h.textContent = a.title;
+    card.appendChild(h);
+    var dt = document.createElement('div');
+    dt.className = 'date';
+    dt.textContent = fmtDate(a.date);
+    card.appendChild(dt);
+    var p = document.createElement('p');
+    p.className = 'purpose';
+    p.textContent = a.purpose;
+    card.appendChild(p);
+    var tags = document.createElement('div');
+    tags.className = 'tags';
+    a.tags.forEach(function (t) {
+      var s = document.createElement('span');
+      s.className = 'tag';
+      s.textContent = t;
+      s.onclick = function () {
+        document.getElementById('q').value = t;
+        keyword = t;
+        render();
+      };
+      tags.appendChild(s);
+    });
+    card.appendChild(tags);
+    var link = document.createElement('a');
+    link.className = 'open';
+    link.href = a.url;
+    link.textContent = '開く';
+    card.appendChild(link);
+    list.appendChild(card);
+  });
+}
+
+document.getElementById('q').addEventListener('input', function (e) {
+  keyword = e.target.value.trim();
+  render();
+});
+
+Promise.all(CATEGORIES.map(function (c) {
+  return fetch('data/' + c + '.json').then(function (r) { return r.json(); });
+})).then(function (sets) {
+  sets.forEach(function (set) {
+    set.apps.forEach(function (a) {
+      a.category = set.category;
+      a.label = set.label;
+      allApps.push(a);
+    });
+  });
+  allApps.sort(function (a, b) { return b.date.localeCompare(a.date); });
+  render();
+}).catch(function (err) {
+  document.getElementById('count').textContent = 'データの読み込みに失敗しました。';
+});
+</script>
+</body>
+</html>
